@@ -1,0 +1,76 @@
+/* ==========================================================================
+   THEME: THE ARENA ("arena")
+   Blends seamlessly with the final frame of the night-stadium video (#150d07),
+   paired with warm floodlight gold (#f59e0b / #fde68a) and cool white (#f8fafc).
+   ========================================================================== */
+
+:root,
+html[data-theme="arena"] {
+  --bg-primary: #150d07;
+  --bg-secondary: #1e130b;
+  --bg-surface: rgba(29, 19, 11, 0.82);
+  --bg-surface-alt: rgba(42, 27, 16, 0.9);
+  --text-primary: #fdf8f0;
+  --text-secondary: #e2d5c4;
+  --text-muted: #b3a18d;
+  --accent-primary: #f59e0b;
+  --accent-primary-fg: #150d07;
+  --accent-secondary: #f8fafc;
+  --accent-highlight: #fde68a;
+  --border-color: rgba(245, 158, 11, 0.3);
+  --border-strong: rgba(245, 158, 11, 0.62);
+  --shadow-card: 0 20px 44px -16px rgba(0, 0, 0, 0.85);
+  --shadow-glow: 0 0 36px rgba(245, 158, 11, 0.24);
+  --radius-card: 0.95rem;
+  --radius-button: 0.625rem;
+  --font-display: var(--font-bebas), Impact, sans-serif;
+  --font-body: var(--font-outfit), system-ui, sans-serif;
+  --font-mono-theme: var(--font-jetbrains), monospace;
+  --bg-pattern: radial-gradient(
+      ellipse 70% 42% at 18% 0%,
+      rgba(245, 158, 11, 0.12) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 38% at 85% 4%,
+      rgba(248, 250, 252, 0.07) 0%,
+      transparent 65%
+    );
+  color-scheme: dark;
+}
+
+/* Dark glass cards with gold borders */
+html[data-theme="arena"] .theme-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 230, 138, 0.14),
+    0 0 28px -14px rgba(245, 158, 11, 0.24),
+    var(--shadow-card);
+}
+
+html[data-theme="arena"] .theme-card:hover {
+  border-color: var(--border-strong);
+}
+
+html[data-theme="arena"] .theme-project-card {
+  border-color: rgba(245, 158, 11, 0.42);
+  background-image: radial-gradient(
+    circle at 92% 8%,
+    rgba(253, 230, 138, 0.09) 0%,
+    transparent 52%
+  );
+}
+
+html[data-theme="arena"] .theme-skill-fill {
+  border-radius: 9999px;
+  background-image: linear-gradient(90deg, #f59e0b 0%, #fde68a 58%, #fdf8f0 100%);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+}
+
+html[data-theme="arena"] .theme-film-preview {
+  border-top: 5px dashed rgba(245, 158, 11, 0.45);
+  border-bottom: 5px dashed rgba(253, 230, 138, 0.28);
+}

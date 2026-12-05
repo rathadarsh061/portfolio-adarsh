@@ -1,26 +1,147 @@
 @import "tailwindcss";
+@import "../themes/arena.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ==========================================================================
+   TAILWIND V4 THEME BRIDGE
+   ========================================================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-alt: var(--bg-surface-alt);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-fg: var(--accent-primary-fg);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-highlight: var(--accent-highlight);
+  --color-border-theme: var(--border-color);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono-theme);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================================================
+   GLOBAL BASE, FLUID TYPOGRAPHY, SAFE AREAS & ACCESSIBILITY
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--bg-primary);
+  background-image: var(--bg-pattern);
+  background-size: auto;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Fluid typography classes using clamp() for 320px -> 4K+ */
+.text-fluid-hero {
+  font-size: clamp(2.15rem, 5.2vw + 0.75rem, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.text-fluid-h2 {
+  font-size: clamp(1.65rem, 2.8vw + 0.65rem, 3rem);
+  line-height: 1.15;
+}
+
+.text-fluid-h3 {
+  font-size: clamp(1.2rem, 1.3vw + 0.65rem, 1.75rem);
+  line-height: 1.25;
+}
+
+.text-fluid-body {
+  font-size: clamp(0.95rem, 0.35vw + 0.85rem, 1.15rem);
+  line-height: 1.65;
+}
+
+.theme-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.theme-button-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-fg);
+  border-radius: var(--radius-button);
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.theme-button-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-button);
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.theme-skill-track {
+  height: 0.625rem;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  border-radius: 9999px;
+}
+
+.theme-skill-fill {
+  height: 100%;
+  background-color: var(--accent-primary);
+  transition: width 500ms ease;
+}
+
+/* Accessible keyboard focus ring */
+:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard & screen-reader users */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-primary);
+  color: var(--accent-primary-fg);
+  font-weight: 700;
+  border-radius: var(--radius-button);
+}
+
+.skip-link:focus {
+  top: calc(0.75rem + env(safe-area-inset-top));
+}
+
+/* Respect prefers-reduced-motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
