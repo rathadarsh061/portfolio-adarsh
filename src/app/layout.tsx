@@ -125,7 +125,7 @@ export default function RootLayout({
         <ThemeInitializer>
           <LoadingScreen />
 
-          <div id="top" className="flex min-h-dvh flex-col">
+          <div id="top" className="relative z-10 flex min-h-dvh flex-col">
             <Navbar />
             <main id="main-content" className="flex-1">
               {children}

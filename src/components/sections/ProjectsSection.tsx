@@ -1,97 +1,122 @@
-import { ExternalLink, ScrollText } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
-import { ThemeLabel } from "@/components/ui/ThemeLabel";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { TiltCard } from "@/components/ui/TiltCard";
+import { SpatialObserver } from "@/components/spatial/SpatialObserver";
 import { projects } from "@/data/projects";
 import { SectionHeader } from "./SectionHeader";
 
 export function ProjectsSection() {
-  return (
-    <section
-      id="projects"
-      aria-labelledby="projects-heading"
-      className="py-10 sm:py-14"
-    >
-      <SectionHeader
-        headingId="projects-heading"
-        eyebrow="02 · Championship Builds"
-        eyebrowKey="projectsEyebrow"
-        title="Projects & GitHub Repos"
-        subtitle="Original builds, full-stack apps, and interactive web tools."
-      />
+  const [expandedId, setExpandedId] = useState<string>(projects[0]?.id ?? "");
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {projects.map((project, idx) => (
-          <RevealOnScroll key={project.id} delay={idx * 0.06} className="h-full">
-            <TiltCard className="h-full">
-              <article className="theme-card theme-project-card flex h-full flex-col justify-between p-5 sm:p-6">
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-dashed border-border-strong pb-3">
-                    <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-[0.2em] text-accent-primary">
-                      <ScrollText className="h-4 w-4" aria-hidden="true" />
-                      <ThemeLabel field="projectStamp" />
-                    </span>
-                    <span className="rounded border border-border-theme bg-bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-semibold text-text-primary">
+  return (
+    <SpatialObserver sectionId="projects">
+      <section
+        id="projects"
+        aria-labelledby="projects-heading"
+        className="py-12 sm:py-16"
+      >
+        <SectionHeader
+          headingId="projects-heading"
+          command="ls ./projects"
+          title="Projects & GitHub Repos"
+          subtitle="Click any row to inspect the stack, summary, and source repository."
+        />
+
+        <RevealOnScroll>
+          <div className="divide-y divide-amber-500/15 border-y border-amber-500/20">
+            {projects.map((project) => {
+              const isOpen = expandedId === project.id;
+
+              return (
+                <article key={project.id} className="group">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setExpandedId(isOpen ? "" : project.id)}
+                    className="flex min-h-[64px] w-full items-center justify-between gap-4 py-4 px-2 text-left transition-colors hover:bg-white/[0.02]"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      {isOpen ? (
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-amber-400"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <ChevronRight
+                          className="h-4 w-4 shrink-0 text-text-muted group-hover:text-amber-300"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="font-display text-fluid-h3 font-bold tracking-wide text-text-primary group-hover:text-amber-200">
+                          {project.title}
+                        </h3>
+                        <p className="font-mono text-xs text-text-muted">
+                          {project.bountyLabel}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="shrink-0 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-[11px] text-amber-300">
                       {project.statusTag}
                     </span>
-                  </div>
+                  </button>
 
-                  <h3 className="font-display text-fluid-h3 font-bold text-text-primary">
-                    {project.title}
-                  </h3>
+                  {isOpen && (
+                    <div className="pb-6 pl-9 pr-2 sm:pr-4">
+                      <p className="max-w-2xl text-sm leading-relaxed text-text-secondary">
+                        {project.summary}
+                      </p>
 
-                  <p className="mt-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-highlight">
-                    {project.bountyLabel}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                    {project.summary}
-                  </p>
-
-                  <ul
-                    className="mt-4 flex flex-wrap gap-2"
-                    aria-label="Technologies used"
-                  >
-                    {project.techStack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded-md border border-border-theme bg-bg-secondary/80 px-2.5 py-1 font-mono text-xs text-text-primary"
+                      <ul
+                        className="mt-4 flex flex-wrap gap-2"
+                        aria-label="Technologies used"
                       >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                        {project.techStack.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-xs text-text-primary"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
 
-                <div className="mt-6 flex flex-wrap gap-3 border-t border-border-theme pt-4">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="theme-button-primary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-transform active:scale-95"
-                  >
-                    <GitHubIcon className="h-4 w-4" />
-                    <span>GitHub Repo</span>
-                  </a>
+                      <div className="mt-5 flex flex-wrap gap-3">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="theme-button-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider"
+                        >
+                          <GitHubIcon className="h-4 w-4" />
+                          <span>GitHub Repo</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
 
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="theme-button-secondary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors hover:border-accent-primary active:scale-95"
-                    >
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      <span>Live Demo</span>
-                    </a>
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="theme-button-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider hover:border-amber-400"
+                          >
+                            <span>Live Demo</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   )}
-                </div>
-              </article>
-            </TiltCard>
-          </RevealOnScroll>
-        ))}
-      </div>
-    </section>
+                </article>
+              );
+            })}
+          </div>
+        </RevealOnScroll>
+      </section>
+    </SpatialObserver>
   );
 }

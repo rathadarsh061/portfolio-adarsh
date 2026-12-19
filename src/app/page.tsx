@@ -1,5 +1,7 @@
 import { getPersonJsonLd } from "@/lib/seo";
 import { CinematicHero } from "@/components/hero/CinematicHero";
+import { MorphingArtifactLoader } from "@/components/spatial/MorphingArtifactLoader";
+import { ArtifactPill } from "@/components/spatial/ArtifactPill";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
@@ -21,12 +23,15 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
+      {/* Morphing 3D Liquid-Gold & Obsidian Artifact background (activates dynamically past intro) */}
+      <MorphingArtifactLoader />
+
       <CinematicHero />
 
       <div
         id="portfolio-content"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] scroll-mt-16 px-4 outline-none sm:px-6 lg:px-10"
+        className="relative z-10 mx-auto max-w-5xl scroll-mt-16 px-4 outline-none sm:px-6 lg:px-8"
       >
         <HeroSection />
         <AboutSection />
@@ -39,6 +44,8 @@ export default function HomePage() {
         <ResumeSection />
         <ContactSection />
       </div>
+
+      <ArtifactPill />
     </>
   );
 }

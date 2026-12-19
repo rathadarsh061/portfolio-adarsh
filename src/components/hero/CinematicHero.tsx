@@ -204,7 +204,7 @@ export function CinematicHero() {
         window.addEventListener("pointerdown", onInteract, { passive: true });
         idleTimer = setTimeout(() => {
           void streamRemaining();
-        }, 5500);
+        }, 12000);
       });
     };
 
@@ -446,7 +446,7 @@ export function CinematicHero() {
                   <p className="font-display text-fluid-hero font-bold tracking-wider text-[#fdf8f0] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
                     {beat.title}
                   </p>
-                  <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#150d07]/75 px-4 py-2 font-mono text-xs uppercase tracking-[0.24em] text-amber-300 backdrop-blur-md">
+                  <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#150d07]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.24em] text-amber-300">
                     <ArrowDown
                       className="h-3.5 w-3.5 animate-bounce"
                       aria-hidden="true"
@@ -455,7 +455,7 @@ export function CinematicHero() {
                   </p>
                 </>
               ) : (
-                <p className="rounded-2xl border border-amber-400/20 bg-[#150d07]/50 px-6 py-4 font-display text-fluid-h2 font-bold tracking-wide text-[#fdf8f0] backdrop-blur-sm drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]">
+                <p className="rounded-2xl border border-amber-400/20 bg-[#150d07]/75 px-6 py-4 font-display text-fluid-h2 font-bold tracking-wide text-[#fdf8f0] drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]">
                   {beat.title}
                 </p>
               )}
@@ -470,7 +470,7 @@ export function CinematicHero() {
         >
           <div
             ref={statusLabelRef}
-            className="pointer-events-none rounded-full border border-amber-500/30 bg-[#150d07]/85 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-text-muted backdrop-blur-md"
+            className="pointer-events-none rounded-full border border-amber-500/30 bg-[#150d07]/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-text-muted"
           >
             Scroll to explore
           </div>
@@ -478,7 +478,7 @@ export function CinematicHero() {
           <button
             type="button"
             onClick={handleSkipIntro}
-            className="theme-button-secondary inline-flex items-center justify-center gap-1.5 bg-[#150d07]/90 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-accent-highlight backdrop-blur-md transition-colors hover:border-accent-primary active:scale-95"
+            className="theme-button-secondary inline-flex items-center justify-center gap-1.5 bg-[#150d07]/95 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-accent-highlight transition-colors hover:border-accent-primary active:scale-95"
           >
             <span>Skip intro</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

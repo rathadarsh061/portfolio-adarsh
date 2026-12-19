@@ -1,36 +1,31 @@
-import type { ThemeCopy } from "@/themes";
-import { ThemeLabel } from "@/components/ui/ThemeLabel";
-
 interface SectionHeaderProps {
-  eyebrow: string;
-  eyebrowKey?: keyof ThemeCopy;
+  command: string;
   title: string;
   subtitle?: string;
   headingId: string;
 }
 
 export function SectionHeader({
-  eyebrow,
-  eyebrowKey,
+  command,
   title,
   subtitle,
   headingId,
 }: SectionHeaderProps) {
   return (
-    <div className="mb-8 flex flex-col gap-2 border-b border-border-theme pb-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-8 flex flex-col gap-2 border-b border-amber-500/15 pb-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent-primary">
-          {eyebrowKey ? <ThemeLabel field={eyebrowKey} /> : eyebrow}
-        </p>
+        <span className="inline-block rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-medium text-amber-300">
+          {command}
+        </span>
         <h2
           id={headingId}
-          className="mt-1.5 font-display text-fluid-h2 font-bold text-text-primary"
+          className="mt-3 font-display text-fluid-h2 font-bold tracking-wide text-text-primary"
         >
           {title}
         </h2>
       </div>
       {subtitle && (
-        <p className="max-w-md text-sm text-text-secondary sm:text-right">
+        <p className="max-w-md text-sm text-text-muted sm:text-right">
           {subtitle}
         </p>
       )}

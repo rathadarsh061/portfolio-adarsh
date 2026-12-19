@@ -1,24 +1,18 @@
 "use client";
 
-import { useThemeStore } from "@/store/useThemeStore";
-import { THEMES } from "@/themes";
-
 export function Footer() {
-  const theme = useThemeStore((state) => state.theme);
-
   return (
     <footer
-      className="mt-auto border-t border-border-theme bg-bg-secondary/80"
-      style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
+      className="relative z-10 mt-auto border-t border-white/10 bg-[#150d07]/85 backdrop-blur-md"
+      style={{ paddingBottom: "calc(4rem + env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-8 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div>
-          <p className="font-display font-bold text-text-primary">
+          <p className="font-display font-bold tracking-wide text-text-primary">
             Adarsh Rath
           </p>
-          <p className="text-xs text-text-muted">
-            Built with Next.js, TypeScript &amp; Tailwind CSS ·{" "}
-            {THEMES[theme].name} ({THEMES[theme].shortLabel})
+          <p className="font-mono text-xs text-text-muted">
+            Interactive 3D Liquid Artifact · Next.js &amp; Three.js
           </p>
         </div>
 

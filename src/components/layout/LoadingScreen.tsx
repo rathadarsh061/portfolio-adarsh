@@ -47,7 +47,7 @@ export function LoadingScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-bg-primary/80 backdrop-blur-sm transition-opacity duration-250 ease-out ${
+      className={`pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#150d07]/95 transition-opacity duration-200 ease-out ${
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
